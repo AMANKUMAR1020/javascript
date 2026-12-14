@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawing Code Editor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+    }
+    .Window {
+      background-color: rgb(95, 92, 92);
+      color: greenyellow;
+      width: 100vw;
+      height: 90vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .rows, .columns {
+      position: absolute;
+      padding: 0;
+      margin: 0;
+      font-size: 10px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="Window" id="Window">
+    <div class="rows" id="rows">|</div>
+    <div class="columns" id="columns">--</div>
+    <div class="show" id="show"></div>
+  </div>
+
+  <script>
+    const windowLocal = document.getElementById('Window');
+    let l=10;
+    let t=10;
+    function CreateBase(direction, baseX, baseY) {
+      const p = document.createElement('p');
+      p.setAttribute('class', direction);
+      p.style.position = 'absolute';
+
+      if (direction === 'rows') {
+        p.style.top = `${-baseY+t}px`;
+        p.style.left = `${baseX}px`;
+        p.innerText = '|';
+        t+=10;
+      } else {
+        p.style.left = `${-baseX+l}px`;
+        p.style.top = `${baseY}px`;
+        p.innerText = '--';
+        l+=10;
+      }
+
+      return p;
+    }
+
+    for (let y = 0; y < window.innerHeight; y += 20) {
+        l=10;
+        t=10;
+      for (let x = 0; x < window.innerWidth; x += 40) {
+        const direction = (y / 20 + x / 40) % 2 === 0 ? 'rows' : 'columns';
+        const p = CreateBase(direction, x, y);
+        windowLocal.appendChild(p);
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawing Code Editor</title>
+  <style>
+    #canvas {
+      border: 1px solid black;
+    }
+    .Window{
+        background-color: rgb(95, 92, 92);
+        color: greenyellow;
+        width: 100%;
+        height: 90dvh;
+        padding: 0px;
+        margin: 0px;
+    }
+    .rows{
+        padding: 2px;
+        margin: 2px;
+        height: auto;
+        position: relative;
+        top: 0px;
+        left: 0px;
+    }
+    .columns{
+        padding: 2px;
+        margin: 2px;
+        width: auto;
+        position: relative;
+        top: -25px;
+        left: -3px;
+    }
+  </style>
+</head>
+<body>
+    <div class="Window" id="Window">
+        <div class="rows" id="rows">|</div>
+        <div class="columns" id="columns">--</div>
+        <div class="show" id="show"></div>
+    </div>
+  <script>
+    const windowLocal = document.getElementById('Window');
+    const rows = document.getElementById('rows');
+    const columns = document.getElementById('columns');
+    const show = document.getElementById('show');   
+
+    function CreateBase( direction, baseX, baseY, text){
+        let p = document.createElement('p');
+        let totalBaseCreation = direction === 'rows' ? window.innerHeight/20 :window.innerWidth/10;
+        p.setAttribute('class', `${direction}`);
+        p.style.padding = '0px';
+        p.style.margin = '0px';
+        p.style.outline = '0px';
+        p.style.hover.color = 'white';
+        p.style.zIndex = direction === 'rows' ? baseY : baseX; 
+        // p.style.border = '1px solid black';
+        p.style.position = 'absolute';
+        if(direction === 'rows'){
+            p.style.top = `${-baseY}px`;
+            p.style.left = `${baseX}px`;
+            p.innerText = '|';
+        }else{
+            p.style.left = `${-baseX}px`;
+            p.style.top = `${baseY}px`;
+            p.innerText = '--';
+        }
+        return p;
+    }
+    for(let j=0; i<window.innerHeight; j+=7){
+        let direction = 'rows';
+        for(let i=0; i<window.innerWidth; i+=7){
+            if(j%2)
+            direction = 'columns';
+            const p = CreateBase(direction,j, i,i);
+            windowLocal.appendChild(p);
+        }
+    }
+    console.log(windowLocal);
+   </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drawing Code Editor</title>
+  <style>
+    #canvas {
+      border: 1px solid black;
+    }
+    .Window {
+      background-color: rgb(95, 92, 92);
+      color: greenyellow;
+      width: 100%;
+      height: 90dvh;
+      padding: 0px;
+      margin: 0px;
+      position: relative;
+    }
+    .row {
+      position: absolute;
+      width: 100%;
+      height: 1px;
+      border-bottom: 1px solid black;
+    }
+    .column {
+      position: absolute;
+      width: 1px;
+      height: 100%;
+      border-right: 1px solid black;
+    }
+  </style>
+</head>
+<body>
+  <div class="Window" id="Window"></div>
+  <script>
+    const windowLocal = document.getElementById('Window');
+
+    function createBase(direction, position, text) {
+      let div = document.createElement('div');
+      div.style.position = 'absolute';
+
+      if (direction === 'row') {
+        div.className = 'row';
+        div.style.top = `${position}px`;
+      } else {
+        div.className = 'column';
+        div.style.left = `${position}px`;
+      }
+
+      let label = document.createElement('span');
+      label.style.position = 'relative';
+      label.style.top = '-10px';
+      if (direction === 'column') {
+        label.style.left = '5px';
+        label.style.transform = 'rotate(90deg)';
+      }
+      label.innerText = text;
+      div.appendChild(label);
+
+      return div;
+    }
+
+    for (let i = 0; i < window.innerHeight; i += 15) {
+      const row = createBase('row', i, i);
+      windowLocal.appendChild(row);
+    }
+
+    for (let i = 0; i < window.innerWidth; i += 15) {
+      const column = createBase('column', i, i);
+      windowLocal.appendChild(column);
+    }
+  </script>
+</body>
+</html> -->

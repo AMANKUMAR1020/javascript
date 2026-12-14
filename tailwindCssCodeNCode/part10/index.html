@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind part09</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <!-- 
+        <div class="text-3xl bg-amber-300 container mx-auto">
+            Container Class
+        </div>
+    or 
+    in config.file add
+    @utility container{
+        margin : auto
+        } 
+    <div class="text-3xl bg-amber-300 container">
+        Container Class
+    </div>
+    -->
+
+    
+    <div class=" bg-amber-500">
+        <ul class=" flex justify-end [&>*]:p-4 [&>*]:hover:text-white">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Login</a></li>
+        </ul>
+    </div>
+    <div class="text-7xl bg-amber-300 container mx-auto">
+        intruduction 
+    </div>
+    <div class="text-6xl bg-amber-300 container mx-auto">
+        main page
+    </div>
+    <div class="text-5xl bg-amber-300 container mx-auto">
+        links
+    </div>
+    <div class="text-3xl bg-amber-300 container mx-auto">
+        footer
+    </div>
+</body>
+</html>

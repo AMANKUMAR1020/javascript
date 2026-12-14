@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-sm: 700px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1000px;
+  --breakpoint-big: 1300px;
+  --padding-10: 300px;
+  --padding-c-50: 50px;
+  --padding-wrapper: 70px;
+  --margin-20: 20px;
+  --margin-c-30: 40px;
+  --height-1: 50px;
+  --width-1 : 50px;
+  --size-1 : 90px;
+  --size-c-1 : 150px;
+}

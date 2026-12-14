@@ -1,0 +1,100 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode part23</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+
+<script>
+  function toggleBtn(){
+    let btn = document.getElementById('btn');
+    let main_page = document.getElementById('main-page');
+    if(main_page.className == 'bg-gray-900'){
+        btn.innerText = 'white';
+        main_page.className = 'bg-amber-300 text-black'
+    }else{
+        btn.innerText = 'dark';
+        main_page.className = 'bg-gray-900 text-white'
+    }
+  }
+</script>
+
+<body class="h-screen">
+      <div class="bg-amber-300 text-black text-xl p-2 m-2 border border-green-100 rounded-md dark:bg-gray-900 dark:text-white ">
+        this is main page adpate according to system
+      </div>
+
+      <button id="btn" class=" text-white p-2 m-2 bg-gray-600 rounded-md" onclick="toggleBtn()"> dark </button>
+
+      <div id="main-page" class="bg-amber-300 text-black text-xl p-2 m-2 border border-green-100 rounded-md dark:bg-gray-900 dark:text-white ">
+
+        this is main page change to click button 
+      </div>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode part23</title>
+  <!-- Official Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="h-screen bg-amber-300 text-black transition-colors duration-60">
+
+  <div class="text-xl p-2 m-2 border border-green-100 rounded-md">
+    This is main page adapt according to system
+  </div>
+
+  <button id="btn" class="text-white p-2 m-2 bg-gray-600 rounded-md">
+    Dark
+  </button>
+
+  <div id="main-page" class="bg-amber-300 text-black text-xl p-2 m-2 border border-green-100 rounded-md transition-colors duration-300">
+    This is main page change to click button
+  </div>
+
+  <script>
+    // Track dark mode state
+    let isDark = false;
+    const btn = document.getElementById('btn');
+    const mainPage = document.getElementById('main-page');
+    const body = document.body;
+
+    btn.addEventListener('click', function() {
+      isDark = !isDark;
+      if (isDark) {
+        btn.innerText = 'Light';
+        body.classList.remove('bg-amber-300', 'text-black');
+        body.classList.add('bg-gray-900', 'text-white');
+        mainPage.classList.remove('bg-amber-300', 'text-black');
+        mainPage.classList.add('bg-gray-900', 'text-white');
+      } else {
+        btn.innerText = 'Dark';
+        body.classList.remove('bg-gray-900', 'text-white');
+        body.classList.add('bg-amber-300', 'text-black');
+        mainPage.classList.remove('bg-gray-900', 'text-white');
+        mainPage.classList.add('bg-amber-300', 'text-black');
+      }
+    });
+  </script>
+</body>
+</html>
